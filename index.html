@@ -1,12 +1,9 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <!-- Pengaturan karakter, tampilan responsif, dan judul halaman utama -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BersihKita — Kelola Sampah, Jaga Bumi</title>
-
-    <!-- Memuat font Inter dan stylesheet utama -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
@@ -16,10 +13,9 @@
   </head>
 
   <body>
-    <!-- NAVBAR: Navigasi utama di bagian atas halaman -->
+    <!-- NAVBAR -->
     <header class="site-header">
       <div class="wrap nav-wrap">
-        <!-- Logo SVG dan brand BersihKita -->
         <a href="index.html" class="brand-link">
           <svg class="brand-svg" viewBox="0 0 36 36" fill="none">
             <circle cx="18" cy="18" r="16" fill="#e6f5ec" />
@@ -38,8 +34,17 @@
           <span class="brand-text">Bersih<span>Kita</span></span>
         </a>
 
-        <!-- Menu navigasi antar bagian halaman dan sub-halaman -->
-        <nav class="site-nav">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <nav class="site-nav" id="siteNav">
           <a href="#home" class="active">Home</a>
           <a href="#jenis">Jenis Sampah</a>
           <a href="#prinsip-3r">Prinsip 3R</a>
@@ -51,10 +56,9 @@
       </div>
     </header>
 
-    <!-- HERO SECTION: Bagian pembuka dengan slogan, tombol aksi, dan ilustrasi SVG -->
+    <!-- HERO SECTION -->
     <section id="home" class="hero-section">
       <div class="wrap hero-grid">
-        <!-- Teks headline dan tombol navigasi cepat -->
         <div class="hero-copy">
           <span class="hero-badge">🌱 Edukasi &amp; Bank Sampah Digital</span>
           <h1>
@@ -72,10 +76,9 @@
           </div>
         </div>
 
-        <!-- Ilustrasi SVG animasi orang memilah sampah ke 3 tempat sampah warna -->
+        <!-- Ilustrasi SVG -->
         <div class="hero-art" aria-hidden="true">
           <svg viewBox="0 0 420 280" fill="none" class="hero-svg">
-            <!-- Ikon badge daur ulang melayang -->
             <g class="svg-float-badge">
               <circle cx="330" cy="60" r="32" fill="#8ad8a8" opacity="0.5" />
               <circle cx="330" cy="60" r="22" fill="#2e8b5b" />
@@ -90,7 +93,6 @@
               </text>
             </g>
 
-            <!-- Karakter ilustrasi orang -->
             <circle cx="230" cy="70" r="22" fill="#f7c8a4" />
             <path
               d="M208 66c4-18 38-20 44 0-6-7-14-10-22-10s-16 3-22 10z"
@@ -105,13 +107,11 @@
               stroke-linecap="round"
             />
 
-            <!-- Baju karakter -->
             <path
               d="M196 142c4-32 18-46 34-46s30 14 34 46H196z"
               fill="#6fcf84"
             />
 
-            <!-- Lengan karakter -->
             <path
               d="M205 112l-30 16"
               stroke="#f7c8a4"
@@ -125,7 +125,6 @@
               stroke-linecap="round"
             />
 
-            <!-- Botol plastik yang dipegang -->
             <rect
               x="220"
               y="108"
@@ -136,10 +135,8 @@
             />
             <rect x="223" y="102" width="8" height="6" rx="2" fill="#2b8fd9" />
 
-            <!-- Bayangan lantai -->
             <ellipse cx="235" cy="248" rx="155" ry="12" fill="#b8e0d2" />
 
-            <!-- Tempat Sampah 1: Hijau (Organik) -->
             <g class="svg-bin svg-bin-1">
               <rect x="108" y="160" width="76" height="84" rx="10" fill="#4caf50" />
               <rect x="102" y="146" width="88" height="18" rx="6" fill="#3d9441" />
@@ -155,7 +152,6 @@
               </text>
             </g>
 
-            <!-- Tempat Sampah 2: Biru (Anorganik) -->
             <g class="svg-bin svg-bin-2">
               <rect x="196" y="160" width="76" height="84" rx="10" fill="#2b8fd9" />
               <rect x="190" y="146" width="88" height="18" rx="6" fill="#2077b8" />
@@ -171,7 +167,6 @@
               </text>
             </g>
 
-            <!-- Tempat Sampah 3: Kuning (B3 / Khusus) -->
             <g class="svg-bin svg-bin-3">
               <rect x="284" y="160" width="76" height="84" rx="10" fill="#f5b83d" />
               <rect x="278" y="146" width="88" height="18" rx="6" fill="#e09f24" />
@@ -187,7 +182,6 @@
               </text>
             </g>
 
-            <!-- Ornamen daun kiri dan kanan -->
             <path
               class="svg-leaf-left"
               d="M90 244c-16-8-22-24-12-34 12 4 20 16 12 34z"
@@ -204,7 +198,7 @@
     </section>
 
     <main>
-      <!-- SECTION 1: KENALI JENIS SAMPAH (Organik, Anorganik, B3) -->
+      <!-- KENALI JENIS SAMPAH -->
       <section id="jenis" class="landing-section">
         <div class="wrap">
           <h2 class="section-title reveal-on-scroll">Kenali Jenis Sampah</h2>
@@ -213,7 +207,6 @@
           </p>
 
           <div class="jenis-grid">
-            <!-- Kartu 1: Sampah Organik -->
             <article class="jenis-card jenis-organik reveal-on-scroll">
               <div class="jenis-top">
                 <h3>Sampah Organik</h3>
@@ -235,7 +228,6 @@
               </div>
             </article>
 
-            <!-- Kartu 2: Sampah Anorganik -->
             <article class="jenis-card jenis-anorganik reveal-on-scroll">
               <div class="jenis-top">
                 <h3>Sampah Anorganik</h3>
@@ -259,7 +251,6 @@
               </div>
             </article>
 
-            <!-- Kartu 3: Sampah B3 -->
             <article class="jenis-card jenis-b3 reveal-on-scroll">
               <div class="jenis-top">
                 <h3>Sampah B3</h3>
@@ -284,7 +275,7 @@
         </div>
       </section>
 
-      <!-- SECTION 2: PRINSIP 3R (Reduce, Reuse, Recycle) -->
+      <!-- PRINSIP 3R -->
       <section id="prinsip-3r" class="landing-section">
         <div class="wrap">
           <h2 class="section-title reveal-on-scroll">Prinsip 3R</h2>
@@ -293,7 +284,6 @@
           </p>
 
           <div class="r3-list">
-            <!-- Reduce -->
             <div class="r3-card reveal-on-scroll">
               <div class="r3-left">
                 <div class="r3-icon">🍃</div>
@@ -308,7 +298,6 @@
               </p>
             </div>
 
-            <!-- Reuse -->
             <div class="r3-card reveal-on-scroll">
               <div class="r3-left">
                 <div class="r3-icon">🔁</div>
@@ -323,7 +312,6 @@
               </p>
             </div>
 
-            <!-- Recycle -->
             <div class="r3-card reveal-on-scroll">
               <div class="r3-left">
                 <div class="r3-icon">♻️</div>
@@ -341,14 +329,13 @@
         </div>
       </section>
 
-      <!-- SECTION 3: CEK SAMPAH INTERAKTIF -->
+      <!-- CEK SAMPAH -->
       <section id="cek-sampah" class="landing-section">
         <div class="wrap">
           <h2 class="section-title reveal-on-scroll">
             Cek Sampah: Dibuang ke Mana?
           </h2>
 
-          <!-- Dropdown pilihan jenis sampah dan kotak hasil panduan (diatur js/landing.js) -->
           <div class="cek-box reveal-on-scroll">
             <select id="cekSelect" class="cek-select" aria-label="Pilih jenis sampah">
               <option value="baterai">Baterai Bekas</option>
@@ -367,7 +354,7 @@
       </section>
     </main>
 
-    <!-- FOOTER: Informasi hak cipta dan daftar anggota kelompok -->
+    <!-- FOOTER -->
     <footer class="site-footer">
       <div class="wrap">
         <p class="footer-main">
@@ -380,7 +367,6 @@
       </div>
     </footer>
 
-    <!-- Script interaktivitas halaman utama (cek sampah & animasi scroll) -->
     <script src="js/landing.js"></script>
   </body>
 </html>

@@ -1,12 +1,9 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <!-- Pengaturan karakter, tampilan responsif mobile, dan judul tab browser -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BersihKita — Masuk Bank Sampah</title>
-
-    <!-- Memuat font Inter dari Google Fonts dan file CSS utama -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
@@ -16,10 +13,9 @@
   </head>
 
   <body class="auth-page">
-    <!-- NAVBAR: Navigasi utama di bagian atas halaman -->
+    <!-- NAVBAR -->
     <header class="site-header">
       <div class="wrap nav-wrap">
-        <!-- Logo SVG dan nama brand BersihKita -->
         <a href="index.html" class="brand-link">
           <svg class="brand-svg" viewBox="0 0 36 36" fill="none">
             <circle cx="18" cy="18" r="16" fill="#e6f5ec" />
@@ -38,8 +34,17 @@
           <span class="brand-text">Bersih<span>Kita</span></span>
         </a>
 
-        <!-- Menu link antar halaman (Bank Sampah ditandai aktif) -->
-        <nav class="site-nav">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <nav class="site-nav" id="siteNav">
           <a href="index.html#home">Home</a>
           <a href="index.html#jenis">Jenis Sampah</a>
           <a href="index.html#prinsip-3r">Prinsip 3R</a>
@@ -51,17 +56,14 @@
       </div>
     </header>
 
-    <!-- AREA LOGIN: Kartu formulir masuk untuk Admin dan Nasabah -->
     <div class="auth-body">
       <div class="auth-card">
-        <!-- Header kartu login -->
         <div class="auth-brand">
           <div class="brand-logo">♻️</div>
           <h1>Bank Sampah BersihKita</h1>
           <p>Platform Manajemen Bank Sampah Digital</p>
         </div>
 
-        <!-- Form input email & password (diproses oleh js/auth.js) -->
         <form id="loginForm" class="auth-form">
           <label for="email">Email</label>
           <input
@@ -80,11 +82,9 @@
           />
 
           <button type="submit" class="btn btn-primary btn-block">Masuk</button>
-          <!-- Tempat menampilkan pesan error jika email/password salah -->
           <p id="loginError" class="error-text"></p>
         </form>
 
-        <!-- Informasi akun demo untuk pengujian login -->
         <div class="auth-hint">
           <strong>Akun demo:</strong>
           <ul>
@@ -95,8 +95,8 @@
       </div>
     </div>
 
-    <!-- Script data awal (localStorage) dan logika autentikasi login -->
     <script src="js/data.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/landing.js"></script>
   </body>
 </html>

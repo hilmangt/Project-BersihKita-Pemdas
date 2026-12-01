@@ -1,5 +1,5 @@
 /* =========================================================
-   BersihKita — Interaksi Cek Sampah & Animasi Scroll
+   BersihKita — Interaksi Cek Sampah, Animasi Scroll & Menu Mobile
    ========================================================= */
 
 // Kamus panduan pemilahan untuk fitur interaktif "Cek Sampah: Dibuang ke Mana?"
@@ -74,15 +74,12 @@ const wasteGuide = {
 const cekSelect = document.getElementById("cekSelect");
 const cekResult = document.getElementById("cekResult");
 
-/**
- * Menampilkan kartu kategori dan tips penanganan berdasarkan pilihan dropdown sampah.
- */
 function renderWasteResult(key) {
   const item = wasteGuide[key];
   if (!item || !cekResult) return;
 
   cekResult.classList.remove("cek-animate");
-  void cekResult.offsetWidth; // Trigger reflow agar animasi ulang berjalan mulus
+  void cekResult.offsetWidth;
 
   cekResult.style.borderColor = item.badgeColor + "55";
   cekResult.innerHTML = `
@@ -116,7 +113,7 @@ if ("IntersectionObserver" in window) {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target); // Hentikan pantauan setelah elemen terlihat
+          obs.unobserve(entry.target);
         }
       });
     },
@@ -124,7 +121,6 @@ if ("IntersectionObserver" in window) {
   );
   revealEls.forEach((el) => observer.observe(el));
 } else {
-  // Fallback untuk browser lama yang tidak mendukung IntersectionObserver
   revealEls.forEach((el) => el.classList.add("is-visible"));
 }
 
@@ -134,12 +130,10 @@ const navLinks = document.querySelectorAll(".site-nav a[href^='#']");
 const sections = document.querySelectorAll("section[id]");
 
 window.addEventListener("scroll", () => {
-  // Tambahkan bayangan pada navbar saat halaman di-scroll ke bawah
   if (siteHeader) {
     siteHeader.classList.toggle("scrolled", window.scrollY > 20);
   }
 
-  // Deteksi section yang sedang dilihat pengguna untuk menandai link navbar yang aktif
   let currentId = "";
   sections.forEach((sec) => {
     const top = sec.offsetTop - 130;
@@ -155,3 +149,38 @@ window.addEventListener("scroll", () => {
     );
   });
 });
+
+/* ---------- Menu Hamburger Mobile ---------- */
+const navToggle = document.getElementById("navToggle");
+const siteNav = document.getElementById("siteNav");
+
+if (navToggle && siteNav) {
+  // Buka atau tutup menu saat tombol ☰ / ✕ diklik
+  navToggle.addEventListener("click", () => {
+    const isOpen = siteNav.classList.toggle("open");
+    navToggle.textContent = isOpen ? "✕" : "☰";
+    navToggle.setAttribute("aria-expanded", isOpen);
+  });
+
+  // Tutup menu otomatis setelah pengguna memilih salah satu link
+  siteNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      siteNav.classList.remove("open");
+      navToggle.textContent = "☰";
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // Tutup menu jika pengguna mengetuk area di luar navbar
+  document.addEventListener("click", (e) => {
+    if (
+      siteHeader &&
+      !siteHeader.contains(e.target) &&
+      siteNav.classList.contains("open")
+    ) {
+      siteNav.classList.remove("open");
+      navToggle.textContent = "☰";
+      navToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}

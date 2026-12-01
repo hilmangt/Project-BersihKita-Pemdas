@@ -2,57 +2,88 @@
    BersihKita — Auth (Simulasi Login & Manajemen Sesi)
    ========================================================= */
 
+const SESSION_WINDOW_PREFIX = "BERSIHKITA_SESSION:";
+
 /**
- * Mengambil data sesi pengguna yang sedang login dari localStorage.
- * Jika data rusak/tidak valid, sesi otomatis dihapus.
+ * Mengambil data sesi pengguna yang sedang login.
+ * Mendukung localStorage maupun fallback window.name agar tetap berjalan lancar
+ * meskipun dibuka langsung dari folder lokal tanpa server (protokol file://).
  */
 function getSession() {
   try {
     const s = localStorage.getItem(DB_KEYS.session);
-    return s ? JSON.parse(s) : null;
+    if (s) return JSON.parse(s);
   } catch {
+    // Abaikan jika localStorage dibatasi browser
+  }
+
+  // Fallback: baca sesi dari window.name (mengatasi isolasi localStorage pada file://)
+  try {
+    if (window.name && window.name.startsWith(SESSION_WINDOW_PREFIX)) {
+      const raw = window.name.slice(SESSION_WINDOW_PREFIX.length);
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.role) {
+        localStorage.setItem(DB_KEYS.session, JSON.stringify(parsed));
+        return parsed;
+      }
+    }
+  } catch {
+    window.name = "";
+  }
+
+  return null;
+}
+
+/**
+ * Menyimpan data sesi pengguna ke localStorage dan window.name saat berhasil login.
+ */
+function setSession(user) {
+  const sessionData = JSON.stringify({
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+  });
+
+  try {
+    localStorage.setItem(DB_KEYS.session, sessionData);
+  } catch {
+    // Abaikan jika localStorage dibatasi
+  }
+
+  window.name = SESSION_WINDOW_PREFIX + sessionData;
+}
+
+/**
+ * Menghapus data sesi dari localStorage dan window.name (saat logout atau akses ditolak).
+ */
+function clearSession() {
+  try {
     localStorage.removeItem(DB_KEYS.session);
-    return null;
+  } catch {
+    // Abaikan jika localStorage dibatasi
+  }
+
+  if (window.name && window.name.startsWith(SESSION_WINDOW_PREFIX)) {
+    window.name = "";
   }
 }
 
 /**
- * Menyimpan data sesi pengguna (id, nama, email, role) ke localStorage saat berhasil login.
- */
-function setSession(user) {
-  localStorage.setItem(
-    DB_KEYS.session,
-    JSON.stringify({
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-    })
-  );
-}
-
-/**
- * Menghapus data sesi dari localStorage (digunakan saat logout atau akses ditolak).
- */
-function clearSession() {
-  localStorage.removeItem(DB_KEYS.session);
-}
-
-/**
  * Proteksi halaman (Route Guard):
- * Memastikan hanya role yang sesuai (misal: "admin" atau "nasabah") yang bisa membuka halaman.
- * Jika tidak sesuai, pengguna diarahkan kembali ke halaman login.
+ * Memastikan hanya role yang sesuai ("admin" atau "nasabah") yang bisa mengakses halaman.
+ * Jika tidak valid, pengguna diarahkan ke halaman login dengan penanda anti-loop.
  */
 function guard(requiredRole, redirectTo = "login.html") {
   const s = getSession();
   if (!s || s.role !== requiredRole) {
     clearSession();
-    window.location.href = redirectTo;
+    const separator = redirectTo.includes("?") ? "&" : "?";
+    window.location.replace(`${redirectTo}${separator}expired=1`);
   }
 }
 
 /* ---------- Pengecekan Data Awal Pengguna ---------- */
-// Jika data users di localStorage kosong, isi ulang dengan data bawaan dari seedData()
 if (typeof DB !== "undefined" && DB.users().length === 0) {
   localStorage.removeItem(DB_KEYS.users);
   if (typeof seedData === "function") seedData();
@@ -62,11 +93,19 @@ if (typeof DB !== "undefined" && DB.users().length === 0) {
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
-  // Jika pengguna sudah login sebelumnya, langsung arahkan ke dashboard masing-masing
+  const params = new URLSearchParams(window.location.search);
+  const isExpiredRedirect = params.get("expired") === "1";
+
+  // Jika pengguna sudah login sebelumnya (dan bukan hasil redirect gagal), arahkan ke dashboard
   const existing = getSession();
-  if (existing && (existing.role === "admin" || existing.role === "nasabah")) {
-    window.location.href =
-      existing.role === "admin" ? "admin.html" : "nasabah.html";
+  if (
+    !isExpiredRedirect &&
+    existing &&
+    (existing.role === "admin" || existing.role === "nasabah")
+  ) {
+    window.location.replace(
+      existing.role === "admin" ? "admin.html" : "nasabah.html"
+    );
   }
 
   const errEl = document.getElementById("loginError");
@@ -76,7 +115,7 @@ if (loginForm) {
   function triggerShake() {
     if (!authCard) return;
     authCard.classList.remove("shake-error");
-    void authCard.offsetWidth; // Trigger reflow agar animasi bisa diputar ulang
+    void authCard.offsetWidth;
     authCard.classList.add("shake-error");
   }
 
@@ -84,7 +123,6 @@ if (loginForm) {
   loginForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    // Pastikan file data.js sudah dimuat sebelum memproses login
     if (typeof DB === "undefined") {
       errEl.textContent = "Error: file js/data.js tidak ditemukan.";
       triggerShake();
@@ -94,7 +132,6 @@ if (loginForm) {
     const email = document.getElementById("email").value.trim().toLowerCase();
     const password = document.getElementById("password").value.trim();
 
-    // Mencari kecocokan email dan password di daftar users
     const user = DB.users().find(
       (u) => u.email.toLowerCase() === email && u.password === password
     );
@@ -105,7 +142,6 @@ if (loginForm) {
       return;
     }
 
-    // Validasi role yang memiliki halaman dashboard
     if (user.role !== "admin" && user.role !== "nasabah") {
       errEl.textContent = "Halaman untuk role ini belum tersedia.";
       triggerShake();

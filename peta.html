@@ -1,12 +1,9 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <!-- Pengaturan karakter, tampilan responsif, dan judul halaman -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Peta Lokasi Sampah &amp; E-Waste — BersihKita</title>
-
-    <!-- Memuat font Inter dan stylesheet utama -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
@@ -16,7 +13,7 @@
   </head>
 
   <body>
-    <!-- NAVBAR: Navigasi utama situs -->
+    <!-- NAVBAR -->
     <header class="site-header">
       <div class="wrap nav-wrap">
         <a href="index.html" class="brand-link">
@@ -37,8 +34,17 @@
           <span class="brand-text">Bersih<span>Kita</span></span>
         </a>
 
-        <!-- Menu navigasi (halaman Peta ditandai aktif) -->
-        <nav class="site-nav">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <nav class="site-nav" id="siteNav">
           <a href="index.html#home">Home</a>
           <a href="index.html#jenis">Jenis Sampah</a>
           <a href="index.html#prinsip-3r">Prinsip 3R</a>
@@ -50,7 +56,6 @@
       </div>
     </header>
 
-    <!-- HERO SUB-HALAMAN: Judul dan deskripsi halaman Peta Lokasi -->
     <section class="subpage-hero">
       <div class="wrap subpage-hero-inner">
         <span class="hero-badge">📍 Peta Titik Pengumpulan Sampah</span>
@@ -62,15 +67,12 @@
       </div>
     </section>
 
-    <!-- KONTEN UTAMA: Daftar lokasi drop-off dan tampilan Google Maps -->
     <main>
       <section class="landing-section">
         <div class="wrap">
           <div class="peta-layout">
-            <!-- Kolom kiri: daftar kartu lokasi (di-render oleh js/peta.js) -->
             <div class="peta-list" id="petaList"></div>
 
-            <!-- Kolom kanan: embed Google Maps interaktif dan tombol arah rute -->
             <div class="peta-map-card">
               <iframe
                 id="petaIframe"
@@ -99,7 +101,7 @@
       </section>
     </main>
 
-    <!-- FOOTER: Informasi hak cipta dan daftar anggota kelompok -->
+    <!-- FOOTER -->
     <footer class="site-footer">
       <div class="wrap">
         <p class="footer-main">
@@ -112,7 +114,6 @@
       </div>
     </footer>
 
-    <!-- Script daftar lokasi peta dan animasi umum halaman -->
     <script src="js/peta.js"></script>
     <script src="js/landing.js"></script>
   </body>

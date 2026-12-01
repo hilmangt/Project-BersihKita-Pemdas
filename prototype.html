@@ -1,12 +1,9 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <!-- Pengaturan karakter, tampilan responsif, dan judul halaman -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Prototipe 3D — BersihKita</title>
-
-    <!-- Memuat font Inter dan stylesheet utama -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
@@ -16,7 +13,7 @@
   </head>
 
   <body>
-    <!-- NAVBAR: Navigasi utama situs -->
+    <!-- NAVBAR -->
     <header class="site-header">
       <div class="wrap nav-wrap">
         <a href="index.html" class="brand-link">
@@ -37,8 +34,17 @@
           <span class="brand-text">Bersih<span>Kita</span></span>
         </a>
 
-        <!-- Menu navigasi (halaman Prototipe 3D ditandai aktif) -->
-        <nav class="site-nav">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <nav class="site-nav" id="siteNav">
           <a href="index.html#home">Home</a>
           <a href="index.html#jenis">Jenis Sampah</a>
           <a href="index.html#prinsip-3r">Prinsip 3R</a>
@@ -51,7 +57,7 @@
     </header>
 
     <main class="subpage-main">
-      <!-- SECTION PROTOTIPE 3D: Visualisasi interaktif alat Bank Sampah Pintar -->
+      <!-- PROTOTIPE BANK SAMPAH 3D -->
       <section id="prototipe-3d" class="landing-section">
         <div class="wrap">
           <h2 class="section-title reveal-on-scroll">
@@ -64,7 +70,6 @@
           </p>
 
           <div class="proto3d-card reveal-on-scroll">
-            <!-- Area kanvas render 3D Three.js -->
             <div class="proto3d-stage">
               <div
                 id="prototype3dCanvas"
@@ -76,7 +81,6 @@
               </div>
             </div>
 
-            <!-- Panel informasi spesifikasi perangkat dan tombol kontrol interaksi 3D -->
             <div class="proto3d-sidebar">
               <span class="proto3d-badge">🤖 Raspberry Pi Powered</span>
               <h3>Recycle Sensor Bank</h3>
@@ -86,7 +90,6 @@
                 ultrasonik) dan wadah penampungan sampah di bagian bawah.
               </p>
 
-              <!-- Daftar spesifikasi komponen hardware prototipe -->
               <ul class="proto3d-specs">
                 <li>
                   <strong>Kontroler:</strong> Raspberry Pi (pemrosesan sensor &amp;
@@ -106,7 +109,6 @@
                 </li>
               </ul>
 
-              <!-- Tombol kontrol animasi dan sudut kamera objek 3D -->
               <div class="proto3d-controls">
                 <button
                   type="button"
@@ -130,7 +132,6 @@
         </div>
       </section>
 
-      <!-- SECTION CTA: Ajakan menuju halaman Edukasi dan Peta Lokasi -->
       <section class="landing-section subpage-cta-section">
         <div class="wrap">
           <div class="subpage-cta-box reveal-on-scroll">
@@ -149,7 +150,7 @@
       </section>
     </main>
 
-    <!-- FOOTER: Informasi hak cipta dan daftar anggota kelompok -->
+    <!-- FOOTER -->
     <footer class="site-footer">
       <div class="wrap">
         <p class="footer-main">
@@ -162,7 +163,6 @@
       </div>
     </footer>
 
-    <!-- Library Three.js untuk objek 3D, kontrol orbit kamera, serta script prototipe -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <script src="js/prototype3d.js"></script>
