@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <!-- Pengaturan karakter, tampilan responsif, dan judul halaman Edukasi -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edukasi Sampah — BersihKita</title>
+
+    <!-- Memuat font Inter dan stylesheet utama -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR: Navigasi utama situs -->
+    <header class="site-header">
+      <div class="wrap nav-wrap">
+        <a href="index.html" class="brand-link">
+          <svg class="brand-svg" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" fill="#e6f5ec" />
+            <circle cx="18" cy="18" r="11" fill="#2e8b5b" />
+            <path
+              d="M12 19c2-4 6-6 11-5-1 5-4 8-8 9-1.5.3-3-.5-3-4z"
+              fill="#a8e6be"
+            />
+            <path
+              d="M14 22c2-2 5-4 8-5"
+              stroke="#1b5e3f"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="brand-text">Bersih<span>Kita</span></span>
+        </a>
+
+        <!-- Menu navigasi (halaman Edukasi ditandai aktif) -->
+        <nav class="site-nav">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#jenis">Jenis Sampah</a>
+          <a href="index.html#prinsip-3r">Prinsip 3R</a>
+          <a href="prototype.html">Prototipe 3D</a>
+          <a href="edukasi.html" class="active">Edukasi</a>
+          <a href="peta.html">Peta</a>
+          <a href="login.html" class="nav-bank-btn">Bank Sampah</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO SUB-HALAMAN: Judul dan panduan penggunaan halaman video edukasi -->
+    <section class="subpage-hero">
+      <div class="wrap subpage-hero-inner">
+        <span class="hero-badge">🎬 Video &amp; Panduan Edukasi</span>
+        <h1>Cara Memilah &amp; Membuang Sampah yang Benar</h1>
+        <p>
+          Klik salah satu kotak video di bawah ini untuk memutar video edukasi
+          YouTube secara langsung dalam pop-up.
+        </p>
+      </div>
+    </section>
+
+    <main>
+      <!-- SECTION 1: FILTER KATEGORI & DAFTAR VIDEO EDUKASI -->
+      <section class="landing-section">
+        <div class="wrap">
+          <!-- Tombol filter kategori video (diatur oleh js/edukasi.js) -->
+          <div
+            class="edu-filter-bar"
+            id="eduFilterBar"
+            role="tablist"
+            aria-label="Filter kategori video edukasi"
+          >
+            <button type="button" class="edu-filter-btn active" data-category="semua">
+              Semua
+            </button>
+            <button type="button" class="edu-filter-btn" data-category="pemilahan">
+              Pemilahan Sampah
+            </button>
+            <button type="button" class="edu-filter-btn" data-category="3r">
+              Prinsip 3R
+            </button>
+            <button type="button" class="edu-filter-btn" data-category="plastik">
+              Daur Ulang Plastik
+            </button>
+          </div>
+
+          <!-- Grid kartu video edukasi yang dirender otomatis oleh js/edukasi.js -->
+          <div class="edu-grid" id="eduGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: PANDUAN 4 LANGKAH CEPAT MEMBUANG SAMPAH -->
+      <section class="landing-section">
+        <div class="wrap">
+          <h2 class="section-title reveal-on-scroll">
+            4 Langkah Cepat Membuang Sampah yang Benar
+          </h2>
+          <p class="section-sub reveal-on-scroll">
+            Kebiasaan sederhana yang bisa langsung diterapkan setiap hari di rumah.
+          </p>
+
+          <div class="edu-steps-grid">
+            <article class="edu-step-card reveal-on-scroll">
+              <div class="edu-step-num">01</div>
+              <h3>Pisahkan Sejak Awal</h3>
+              <p>
+                Sediakan minimal 3 wadah terpisah: Organik (hijau), Anorganik
+                (biru/kuning), dan B3/Residu (merah).
+              </p>
+            </article>
+
+            <article class="edu-step-card reveal-on-scroll">
+              <div class="edu-step-num">02</div>
+              <h3>Bilas &amp; Keringkan</h3>
+              <p>
+                Bilas botol plastik, gelas kemasan, dan kaleng dari sisa minuman
+                lalu keringkan agar tidak bau dan bernilai jual.
+              </p>
+            </article>
+
+            <article class="edu-step-card reveal-on-scroll">
+              <div class="edu-step-num">03</div>
+              <h3>Lipat &amp; Hemat Ruang</h3>
+              <p>
+                Remas botol plastik dan lipat kardus bekas supaya mudah disimpan
+                dan dibawa ke Bank Sampah.
+              </p>
+            </article>
+
+            <article class="edu-step-card reveal-on-scroll">
+              <div class="edu-step-num">04</div>
+              <h3>Pisahkan Limbah B3</h3>
+              <p>
+                Jangan campur baterai bekas, lampu neon, atau obat kedaluwarsa
+                dengan sampah biasa. Serahkan ke dropbox khusus B3.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- POPUP MODAL VIDEO YOUTUBE: Muncul saat salah satu kartu video diklik -->
+    <div
+      class="video-modal-overlay"
+      id="videoModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="videoModalTitle"
+      hidden
+    >
+      <div class="video-modal-box">
+        <!-- Header pop-up video: badge kategori, judul video, dan tombol tutup -->
+        <div class="video-modal-header">
+          <div>
+            <span class="edu-badge badge-green" id="videoModalBadge">Edukasi</span>
+            <h3 id="videoModalTitle">Judul Video</h3>
+          </div>
+          <button
+            type="button"
+            class="video-modal-close"
+            id="videoModalClose"
+            aria-label="Tutup video"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Pemutar video embed YouTube -->
+        <div class="video-modal-player">
+          <iframe
+            id="videoModalIframe"
+            src=""
+            title="Video Edukasi YouTube"
+            frameborder="0"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <!-- Footer pop-up video: deskripsi dan link buka langsung di YouTube -->
+        <div class="video-modal-footer">
+          <p id="videoModalDesc"></p>
+          <div class="video-modal-actions">
+            <a
+              id="videoModalYtLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="edu-yt-btn"
+            >
+              ▶ Buka di YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER: Informasi hak cipta dan daftar anggota kelompok -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-main">
+          © 2026 BersihKita. Tugas Kelompok 1 | Project Pemrograman Dasar
+        </p>
+        <p class="footer-names">
+          Hilman Rusyad, Widi Nugroho, Rizki Hendrian, Rafiq Ahmad Naufal,
+          Cristiano Anugerah, Azni Nur Isnaaa, Singgah Sindudharma
+        </p>
+      </div>
+    </footer>
+
+    <!-- Script daftar & modal video edukasi serta animasi umum -->
+    <script src="js/edukasi.js"></script>
+    <script src="js/landing.js"></script>
+  </body>
+</html>

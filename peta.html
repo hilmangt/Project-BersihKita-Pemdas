@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <!-- Pengaturan karakter, tampilan responsif, dan judul halaman -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peta Lokasi Sampah &amp; E-Waste — BersihKita</title>
+
+    <!-- Memuat font Inter dan stylesheet utama -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR: Navigasi utama situs -->
+    <header class="site-header">
+      <div class="wrap nav-wrap">
+        <a href="index.html" class="brand-link">
+          <svg class="brand-svg" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" fill="#e6f5ec" />
+            <circle cx="18" cy="18" r="11" fill="#2e8b5b" />
+            <path
+              d="M12 19c2-4 6-6 11-5-1 5-4 8-8 9-1.5.3-3-.5-3-4z"
+              fill="#a8e6be"
+            />
+            <path
+              d="M14 22c2-2 5-4 8-5"
+              stroke="#1b5e3f"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="brand-text">Bersih<span>Kita</span></span>
+        </a>
+
+        <!-- Menu navigasi (halaman Peta ditandai aktif) -->
+        <nav class="site-nav">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#jenis">Jenis Sampah</a>
+          <a href="index.html#prinsip-3r">Prinsip 3R</a>
+          <a href="prototype.html">Prototipe 3D</a>
+          <a href="edukasi.html">Edukasi</a>
+          <a href="peta.html" class="active">Peta</a>
+          <a href="login.html" class="nav-bank-btn">Bank Sampah</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO SUB-HALAMAN: Judul dan deskripsi halaman Peta Lokasi -->
+    <section class="subpage-hero">
+      <div class="wrap subpage-hero-inner">
+        <span class="hero-badge">📍 Peta Titik Pengumpulan Sampah</span>
+        <h1>Lokasi Bank Sampah, Dropbox B3 &amp; Vending Machine</h1>
+        <p>
+          Temukan lokasi penyetoran sampah terpilah, baterai/e-waste, dan mesin
+          daur ulang di sekitar Karawang.
+        </p>
+      </div>
+    </section>
+
+    <!-- KONTEN UTAMA: Daftar lokasi drop-off dan tampilan Google Maps -->
+    <main>
+      <section class="landing-section">
+        <div class="wrap">
+          <div class="peta-layout">
+            <!-- Kolom kiri: daftar kartu lokasi (di-render oleh js/peta.js) -->
+            <div class="peta-list" id="petaList"></div>
+
+            <!-- Kolom kanan: embed Google Maps interaktif dan tombol arah rute -->
+            <div class="peta-map-card">
+              <iframe
+                id="petaIframe"
+                class="peta-iframe"
+                title="Peta Lokasi Bank Sampah Karawang"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Karawang%20Jawa%20Barat&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              ></iframe>
+
+              <div class="peta-map-bar">
+                <span id="petaSelectedName">Karawang, Jawa Barat</span>
+                <a
+                  id="petaDirectionLink"
+                  href="https://www.google.com/maps/search/?api=1&query=Bank+Sampah+Karawang"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="edu-yt-btn"
+                >
+                  🗺️ Buka di Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER: Informasi hak cipta dan daftar anggota kelompok -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-main">
+          © 2026 BersihKita. Tugas Kelompok 1 | Project Pemrograman Dasar
+        </p>
+        <p class="footer-names">
+          Hilman Rusyad, Widi Nugroho, Rizki Hendrian, Rafiq Ahmad Naufal,
+          Cristiano Anugerah, Azni Nur Isnaaa, Singgah Sindudharma
+        </p>
+      </div>
+    </footer>
+
+    <!-- Script daftar lokasi peta dan animasi umum halaman -->
+    <script src="js/peta.js"></script>
+    <script src="js/landing.js"></script>
+  </body>
+</html>

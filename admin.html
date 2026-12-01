@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <!-- Pengaturan karakter, tampilan responsif, dan judul halaman Admin -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BersihKita — Dashboard Admin</title>
+
+    <!-- Memuat font Inter dan stylesheet utama -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <!-- SIDEBAR: Menu navigasi tab pengelolaan data Admin -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-logo-sm">♻️</span>
+          <span>BersihKita</span>
+        </div>
+
+        <!-- Tab menu perpindahan konten tanpa reload halaman (diatur oleh js/admin.js) -->
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-tab="dashboard">📊 Dashboard</a>
+          <a href="#" class="nav-item" data-tab="nasabah">👥 Nasabah</a>
+          <a href="#" class="nav-item" data-tab="transaksi">🧾 Transaksi</a>
+          <a href="#" class="nav-item" data-tab="harga">💰 Harga Sampah</a>
+          <a href="#" class="nav-item" data-tab="lokasi">📍 Lokasi</a>
+          <a href="index.html" class="nav-item nav-home-link">🏠 Ke Beranda Edukasi</a>
+        </nav>
+
+        <!-- Info nama admin aktif dan tombol logout -->
+        <div class="sidebar-footer">
+          <span id="adminName">Admin</span>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm">Keluar</button>
+        </div>
+      </aside>
+
+      <!-- KONTEN UTAMA DASHBOARD ADMIN -->
+      <main class="main-content">
+        <!-- Header atas yang judulnya berubah sesuai tab aktif -->
+        <header class="topbar">
+          <h2 id="pageTitle">Dashboard</h2>
+          <span class="role-badge">Admin</span>
+        </header>
+
+        <!-- TAB 1: DASHBOARD RINGKASAN STATISTIK -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <div class="stat-grid">
+            <div class="stat-card">
+              <span class="stat-icon">👥</span>
+              <div>
+                <p class="stat-label">Total Nasabah</p>
+                <p class="stat-value" id="statNasabah">0</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">♻️</span>
+              <div>
+                <p class="stat-label">Total Sampah (kg)</p>
+                <p class="stat-value" id="statSampah">0</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">💵</span>
+              <div>
+                <p class="stat-label">Total Saldo Nasabah</p>
+                <p class="stat-value" id="statSaldo">Rp 0</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">🧾</span>
+              <div>
+                <p class="stat-label">Total Transaksi</p>
+                <p class="stat-value" id="statTransaksi">0</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grafik batang/progress sampah terkumpul per kategori -->
+          <div class="card">
+            <h3>Sampah Terkumpul per Kategori</h3>
+            <div id="progressList" class="progress-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: MANAJEMEN DATA NASABAH -->
+        <section id="tab-nasabah" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <h3>Daftar Nasabah</h3>
+              <button class="btn btn-primary btn-sm" id="addNasabahBtn">
+                + Tambah Nasabah
+              </button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Email</th>
+                    <th>Telepon</th>
+                    <th>Saldo</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="nasabahTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: MANAJEMEN TRANSAKSI SETORAN SAMPAH -->
+        <section id="tab-transaksi" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <h3>Riwayat Transaksi</h3>
+              <button class="btn btn-primary btn-sm" id="addTransaksiBtn">
+                + Input Setoran
+              </button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Nasabah</th>
+                    <th>Kategori</th>
+                    <th>Berat (kg)</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="transaksiTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: MANAJEMEN KATEGORI & HARGA SAMPAH -->
+        <section id="tab-harga" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <h3>Daftar Harga Sampah</h3>
+              <button class="btn btn-primary btn-sm" id="addHargaBtn">
+                + Tambah Kategori
+              </button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kategori</th>
+                    <th>Harga / kg</th>
+                    <th>Satuan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="hargaTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: MANAJEMEN TITIK LOKASI DROP-OFF -->
+        <section id="tab-lokasi" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <h3>Titik Lokasi Drop-off</h3>
+              <button class="btn btn-primary btn-sm" id="addLokasiBtn">
+                + Tambah Lokasi
+              </button>
+            </div>
+            <p class="muted">Daftar lokasi bank sampah yang aktif.</p>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama Lokasi</th>
+                    <th>Alamat</th>
+                    <th>Jam Operasional</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="lokasiTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODAL 1: FORM TAMBAH / EDIT NASABAH -->
+    <div class="modal-overlay" id="modalNasabah">
+      <div class="modal">
+        <h3 id="modalNasabahTitle">Tambah Nasabah</h3>
+        <form id="formNasabah">
+          <input type="hidden" id="nId" />
+          <label>Nama</label>
+          <input type="text" id="nName" required />
+          <label>Email</label>
+          <input type="email" id="nEmail" required />
+          <label>Telepon</label>
+          <input type="text" id="nPhone" required />
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" data-close>Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 2: FORM INPUT TRANSAKSI SETORAN SAMPAH -->
+    <div class="modal-overlay" id="modalTransaksi">
+      <div class="modal">
+        <h3>Input Setoran Sampah</h3>
+        <form id="formTransaksi">
+          <label>Nasabah</label>
+          <select id="tNasabah" required></select>
+          <label>Kategori Sampah</label>
+          <select id="tKategori" required></select>
+          <label>Berat (kg)</label>
+          <input type="number" id="tBerat" min="0.1" step="0.1" required />
+          <label>Tanggal</label>
+          <input type="date" id="tTanggal" required />
+          <label>Status</label>
+          <select id="tStatus">
+            <option value="Selesai">Selesai</option>
+            <option value="Pending">Pending</option>
+          </select>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" data-close>Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 3: FORM TAMBAH / EDIT HARGA SAMPAH -->
+    <div class="modal-overlay" id="modalHarga">
+      <div class="modal">
+        <h3 id="modalHargaTitle">Tambah Kategori Sampah</h3>
+        <form id="formHarga">
+          <input type="hidden" id="hId" />
+          <label>Nama Kategori</label>
+          <input type="text" id="hName" required />
+          <label>Harga / kg (Rp)</label>
+          <input type="number" id="hPrice" min="0" required />
+          <label>Satuan</label>
+          <input type="text" id="hUnit" value="kg" required />
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" data-close>Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 4: FORM TAMBAH / EDIT LOKASI DROP-OFF -->
+    <div class="modal-overlay" id="modalLokasi">
+      <div class="modal">
+        <h3 id="modalLokasiTitle">Tambah Lokasi</h3>
+        <form id="formLokasi">
+          <input type="hidden" id="lId" />
+          <label>Nama Lokasi</label>
+          <input type="text" id="lName" required />
+          <label>Alamat</label>
+          <input type="text" id="lAddress" required />
+          <label>Jam Operasional</label>
+          <input
+            type="text"
+            id="lHours"
+            placeholder="Contoh: Senin-Sabtu, 08.00-16.00"
+            required
+          />
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" data-close>Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Script data awal, pengecekan sesi admin, dan logika CRUD admin -->
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <!-- Pengaturan karakter, tampilan responsif, dan judul halaman -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BersihKita — Halaman Nasabah</title>
+
+    <!-- Memuat font Inter dan stylesheet utama -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <!-- SIDEBAR: Menu navigasi samping khusus halaman Nasabah -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-logo-sm">♻️</span>
+          <span>BersihKita</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active">📊 Dashboard Saya</a>
+          <a href="index.html" class="nav-item nav-home-link">🏠 Ke Beranda Edukasi</a>
+        </nav>
+
+        <!-- Bagian bawah sidebar: nama nasabah aktif dan tombol keluar -->
+        <div class="sidebar-footer">
+          <span id="userName">Nasabah</span>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm">Keluar</button>
+        </div>
+      </aside>
+
+      <!-- KONTEN UTAMA DASHBOARD NASABAH -->
+      <main class="main-content">
+        <!-- Topbar sapaan pengguna dan label peran (role) -->
+        <header class="topbar">
+          <h2>Halo, <span id="greetName">Nasabah</span> 👋</h2>
+          <span class="role-badge">Nasabah</span>
+        </header>
+
+        <!-- Grid 3 kartu ringkasan saldo, total berat sampah, dan jumlah transaksi -->
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-icon">💵</span>
+            <div>
+              <p class="stat-label">Saldo Saya</p>
+              <p class="stat-value" id="mySaldo">Rp 0</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-icon">♻️</span>
+            <div>
+              <p class="stat-label">Total Sampah Disetor</p>
+              <p class="stat-value" id="mySampah">0 kg</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-icon">🧾</span>
+            <div>
+              <p class="stat-label">Jumlah Transaksi</p>
+              <p class="stat-value" id="myTransaksi">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel riwayat setoran sampah milik nasabah yang sedang login -->
+        <div class="card">
+          <h3>Riwayat Setoran Saya</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Kategori</th>
+                  <th>Berat (kg)</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <!-- Baris data transaksi diisi otomatis oleh js/nasabah.js -->
+              <tbody id="myTransaksiBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Script data, pengecekan sesi login, dan render data nasabah -->
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/nasabah.js"></script>
+  </body>
+</html>

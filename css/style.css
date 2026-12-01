@@ -1,0 +1,2348 @@
+/* =========================================================
+   1. VARIABEL GLOBAL (PALET WARNA, RADIUS & BAYANGAN)
+   Digunakan agar warna dan ukuran konsisten di seluruh halaman.
+   ========================================================= */
+:root {
+  --green-dark: #154c33;
+  --green: #247a50;
+  --green-bright: #43b568;
+  --green-light: #e5f6ec;
+  --blue: #2684cc;
+  --blue-light: #ebf5fc;
+  --red: #e04f3a;
+  --red-light: #fdf0ee;
+  --bg: #f4faf6;
+  --white: #ffffff;
+  --text: #18261f;
+  --muted: #586960;
+  --border: #d7e7dd;
+  --radius: 18px;
+  --shadow: 0 10px 28px rgba(21, 76, 51, 0.07);
+  --shadow-lg: 0 20px 44px rgba(21, 76, 51, 0.13);
+}
+
+/* =========================================================
+   2. RESET DASAR, PENGATURAN BODY & SCROLLBAR
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Tampilan scrollbar kustom bernuansa hijau */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b7d4c3;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--green);
+}
+
+/* Pembungkus (container) agar konten tetap di tengah dengan lebar maksimal */
+.wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================================
+   3. UTILITAS ANIMASI SCROLL REVEAL
+   Elemen muncul perlahan dari bawah saat terlihat di layar.
+   ========================================================= */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   4. NAVBAR UTAMA (HALAMAN PUBLIK & LOGIN)
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(215, 231, 221, 0.8);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Efek bayangan saat halaman di-scroll ke bawah */
+.site-header.scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 24px rgba(21, 76, 51, 0.08);
+}
+
+.nav-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Logo dan teks brand BersihKita */
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-svg {
+  width: 36px;
+  height: 36px;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.brand-link:hover .brand-svg {
+  transform: rotate(180deg) scale(1.08);
+}
+
+.brand-text {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--green-dark);
+  letter-spacing: -0.02em;
+}
+
+.brand-text span {
+  color: var(--green-bright);
+}
+
+/* Daftar link menu navigasi */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.site-nav a:not(.nav-bank-btn) {
+  position: relative;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+
+/* Garis bawah animasi saat hover atau menu aktif */
+.site-nav a:not(.nav-bank-btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--green-bright), var(--green));
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-nav a:not(.nav-bank-btn):hover,
+.site-nav a:not(.nav-bank-btn).active {
+  color: var(--green);
+}
+
+.site-nav a:not(.nav-bank-btn):hover::after,
+.site-nav a:not(.nav-bank-btn).active::after {
+  width: 100%;
+}
+
+/* Tombol khusus "Bank Sampah" di ujung kanan navbar */
+.nav-bank-btn {
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: var(--white) !important;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 14px rgba(36, 122, 80, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-bank-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(36, 122, 80, 0.35);
+}
+
+/* =========================================================
+   5. HERO SECTION (BAGIAN PEMBUKA BERANDA)
+   ========================================================= */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 15% 20%, #dff5ea 0%, transparent 45%),
+    radial-gradient(circle at 85% 30%, #d4eeff 0%, transparent 50%),
+    linear-gradient(180deg, #dcf1ff 0%, #eef9f4 100%);
+  padding: 60px 0 54px;
+}
+
+/* Ornamen lingkaran cahaya melayang di latar belakang hero */
+.hero-section::before,
+.hero-section::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-section::before {
+  width: 280px;
+  height: 280px;
+  background: rgba(67, 181, 104, 0.12);
+  top: -70px;
+  left: -60px;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+
+.hero-section::after {
+  width: 340px;
+  height: 340px;
+  background: rgba(38, 132, 204, 0.1);
+  bottom: -110px;
+  right: -70px;
+  animation: orbFloat 10s ease-in-out infinite reverse;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 36px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(36, 122, 80, 0.2);
+  color: var(--green-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(21, 76, 51, 0.06);
+  animation: heroSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3rem);
+  line-height: 1.15;
+  font-weight: 800;
+  color: #13241c;
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
+  animation: heroSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-copy .text-green {
+  background: linear-gradient(120deg, var(--green-dark), var(--green-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-copy p {
+  color: #3a5246;
+  font-size: 1.05rem;
+  margin-bottom: 26px;
+  max-width: 440px;
+  animation: heroSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  animation: heroSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+/* Tombol berbentuk pil pada hero & CTA */
+.btn-pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-pill:hover {
+  transform: translateY(-3px);
+}
+
+.btn-pill:active {
+  transform: scale(0.97);
+}
+
+.btn-pill-primary {
+  background: linear-gradient(135deg, var(--green-bright), var(--green-dark));
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(36, 122, 80, 0.3);
+}
+
+/* Efek kilau cahaya melintas saat tombol utama di-hover */
+.btn-pill-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.btn-pill-primary:hover::after {
+  left: 140%;
+}
+
+.btn-pill-outline {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--green-dark);
+  border: 1.5px solid var(--green);
+  box-shadow: 0 4px 14px rgba(21, 76, 51, 0.06);
+}
+
+.btn-pill-outline:hover {
+  background: var(--green-light);
+  box-shadow: 0 8px 20px rgba(36, 122, 80, 0.15);
+}
+
+/* Ilustrasi SVG Hero & animasi elemennya */
+.hero-art {
+  animation: heroZoomIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-svg {
+  width: 100%;
+  max-width: 450px;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 14px 24px rgba(21, 76, 51, 0.1));
+  animation: svgFloat 4.5s ease-in-out infinite;
+}
+
+.svg-float-badge {
+  transform-origin: 330px 60px;
+  animation: badgePulse 3s ease-in-out infinite;
+}
+
+.svg-bin {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.svg-bin-1 {
+  transform-origin: 146px 244px;
+}
+
+.svg-bin-2 {
+  transform-origin: 234px 244px;
+}
+
+.svg-bin-3 {
+  transform-origin: 322px 244px;
+}
+
+.svg-bin:hover {
+  transform: translateY(-6px) scale(1.04);
+}
+
+.svg-leaf-left {
+  transform-origin: 90px 244px;
+  animation: leafSway 3.6s ease-in-out infinite;
+}
+
+.svg-leaf-right {
+  transform-origin: 372px 244px;
+  animation: leafSway 3.6s ease-in-out infinite reverse;
+}
+
+/* =========================================================
+   6. SECTION UMUM HALAMAN UTAMA
+   ========================================================= */
+.landing-section {
+  padding: 64px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #13241c;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 34px;
+  font-size: 0.98rem;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =========================================================
+   7. KARTU JENIS SAMPAH (ORGANIK, ANORGANIK, B3)
+   ========================================================= */
+.jenis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.jenis-card {
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--white);
+  border: 1px solid var(--border);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* Jeda animasi bertahap antar kartu */
+.jenis-card:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.jenis-card:nth-child(2) {
+  transition-delay: 0.18s;
+}
+
+.jenis-card:nth-child(3) {
+  transition-delay: 0.3s;
+}
+
+.jenis-card:hover {
+  transform: translateY(-12px);
+}
+
+/* Warna bayangan saat hover sesuai kategori sampah */
+.jenis-organik:hover {
+  border-color: rgba(67, 181, 104, 0.5);
+  box-shadow: 0 22px 38px rgba(67, 181, 104, 0.22);
+}
+
+.jenis-anorganik:hover {
+  border-color: rgba(38, 132, 204, 0.5);
+  box-shadow: 0 22px 38px rgba(38, 132, 204, 0.22);
+}
+
+.jenis-b3:hover {
+  border-color: rgba(224, 79, 58, 0.5);
+  box-shadow: 0 22px 38px rgba(224, 79, 58, 0.22);
+}
+
+/* Bagian kepala melengkung kartu jenis sampah */
+.jenis-top {
+  padding: 22px 16px 48px;
+  color: var(--white);
+  border-bottom-left-radius: 50% 24px;
+  border-bottom-right-radius: 50% 24px;
+}
+
+.jenis-top h3 {
+  font-size: 1.16rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Lingkaran ikon emoji melayang di tengah kartu */
+.jenis-medallion {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--white);
+  margin: -42px auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.25rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  animation: floatSoft 3.2s ease-in-out infinite;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.jenis-anorganik .jenis-medallion {
+  animation-delay: 0.45s;
+}
+
+.jenis-b3 .jenis-medallion {
+  animation-delay: 0.9s;
+}
+
+.jenis-card:hover .jenis-medallion {
+  animation-play-state: paused;
+  transform: scale(1.16) rotate(10deg);
+}
+
+/* Kotak foto contoh sampah dengan efek zoom & kilau */
+.jenis-photo-box {
+  position: relative;
+  margin: 0 18px 16px;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.jenis-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jenis-card:hover .jenis-photo-box img {
+  transform: scale(1.12);
+}
+
+.jenis-photo-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 75%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.jenis-card:hover .jenis-photo-box::after {
+  transform: translateX(130%);
+}
+
+/* Label kecil di pojok kiri bawah foto */
+.photo-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(19, 36, 28, 0.78);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.jenis-card:hover .photo-tag {
+  transform: translateY(-2px);
+}
+
+.jenis-body {
+  padding: 2px 22px 26px;
+  flex: 1;
+}
+
+.jenis-body strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.jenis-body p {
+  font-size: 0.89rem;
+  color: var(--muted);
+}
+
+/* Tema warna latar & header masing-masing kartu kategori */
+.jenis-organik {
+  background: linear-gradient(180deg, #f2fbf4 0%, #e5f6e8 100%);
+}
+
+.jenis-organik .jenis-top {
+  background: linear-gradient(135deg, #4ec675, #37a359);
+}
+
+.jenis-anorganik {
+  background: linear-gradient(180deg, #f2f9fe 0%, #e4f2fc 100%);
+}
+
+.jenis-anorganik .jenis-top {
+  background: linear-gradient(135deg, #389be6, #1e73b8);
+}
+
+.jenis-b3 {
+  background: linear-gradient(180deg, #fef4f2 0%, #fce8e4 100%);
+}
+
+.jenis-b3 .jenis-top {
+  background: linear-gradient(135deg, #f06550, #cc3d29);
+}
+
+/* =========================================================
+   8. DAFTAR PRINSIP 3R (REDUCE, REUSE, RECYCLE)
+   ========================================================= */
+.r3-list {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.r3-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px 26px;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 245px 1fr;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* Garis aksen hijau di sisi kiri kartu saat di-hover */
+.r3-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--green-bright), var(--green-dark));
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.r3-card:hover {
+  transform: translateX(8px);
+  border-color: rgba(67, 181, 104, 0.45);
+  box-shadow: var(--shadow-lg);
+}
+
+.r3-card:hover::before {
+  transform: scaleY(1);
+}
+
+.r3-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.r3-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s ease;
+}
+
+.r3-card:hover .r3-icon {
+  transform: scale(1.12) rotate(-8deg);
+  background: #d2f0de;
+}
+
+.r3-left h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #13241c;
+}
+
+.r3-left span {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.r3-desc {
+  color: #3a4c42;
+  font-size: 0.94rem;
+}
+
+/* =========================================================
+   9. HALAMAN PROTOTIPE 3D (KANVAS THREE.JS & PANEL KONTROL)
+   ========================================================= */
+.proto3d-card {
+  margin-top: 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.proto3d-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Area panggung render objek 3D */
+.proto3d-stage {
+  position: relative;
+  background: radial-gradient(circle at 50% 45%, #eef7ff 0%, #e4f3ec 100%);
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.proto3d-canvas {
+  width: 100%;
+  height: 430px;
+  cursor: grab;
+}
+
+.proto3d-canvas:active {
+  cursor: grabbing;
+}
+
+.proto3d-fallback {
+  padding: 28px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Petunjuk kontrol mouse di bawah kanvas 3D */
+.proto3d-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(21, 76, 51, 0.14);
+  color: var(--green-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Panel spesifikasi & tombol interaksi 3D */
+.proto3d-sidebar {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.proto3d-badge {
+  align-self: flex-start;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.proto3d-sidebar h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--green-dark);
+}
+
+.proto3d-desc {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.proto3d-specs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: #2f4238;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.proto3d-controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.proto3d-btn {
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.proto3d-btn:hover {
+  border-color: var(--green);
+  color: var(--green-dark);
+  background: var(--green-light);
+}
+
+.proto3d-btn.active {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: var(--white);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(36, 122, 80, 0.25);
+}
+
+/* Responsif kartu Prototipe 3D di layar tablet/HP */
+@media (max-width: 860px) {
+  .proto3d-card {
+    grid-template-columns: 1fr;
+  }
+
+  .proto3d-stage,
+  .proto3d-canvas {
+    min-height: 350px;
+    height: 350px;
+  }
+}
+
+/* =========================================================
+   10. FITUR INTERAKTIF CEK SAMPAH (DROPDOWN & HASIL)
+   ========================================================= */
+.cek-box {
+  max-width: 680px;
+  margin: 26px auto 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.3s ease;
+}
+
+.cek-box:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.cek-select {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cek-select:focus,
+.cek-select:hover {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(67, 181, 104, 0.14);
+}
+
+.cek-result {
+  margin-top: 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.cek-result.cek-animate {
+  animation: cekPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cek-icon-box {
+  width: 82px;
+  height: 82px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  flex-shrink: 0;
+  animation: iconBounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.cek-info h3 {
+  font-size: 1.16rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.cek-badge {
+  display: inline-block;
+  padding: 4px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.cek-info p {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* =========================================================
+   11. FOOTER SITUS
+   ========================================================= */
+.site-footer {
+  background: linear-gradient(135deg, var(--green-dark), #0f3a27);
+  color: var(--white);
+  text-align: center;
+  padding: 28px 0;
+  margin-top: 36px;
+}
+
+.footer-main {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.footer-names {
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   12. HALAMAN LOGIN BANK SAMPAH (login.html)
+   ========================================================= */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-body {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 20% 20%, #d8f3e5 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, #d6effc 0%, transparent 45%),
+    linear-gradient(180deg, #e7f7fc 0%, var(--bg) 100%);
+  padding: 32px 20px;
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 38px 34px;
+  width: 100%;
+  max-width: 430px;
+  box-shadow: 0 18px 46px rgba(21, 76, 51, 0.11);
+  animation: modalZoomIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Animasi bergetar saat email/password salah */
+.auth-card.shake-error {
+  animation: shakeHorizontal 0.42s ease-in-out;
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.brand-logo {
+  display: inline-block;
+  font-size: 44px;
+  animation: floatSoft 3s ease-in-out infinite;
+}
+
+.auth-brand h1 {
+  font-size: 22px;
+  color: var(--green-dark);
+  margin-top: 8px;
+}
+
+.auth-brand p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.auth-form label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin: 14px 0 6px;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.auth-form input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(67, 181, 104, 0.15);
+}
+
+.error-text {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 10px;
+  min-height: 16px;
+}
+
+/* Kotak informasi akun demo di bawah form login */
+.auth-hint {
+  margin-top: 20px;
+  padding: 14px;
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.auth-hint strong {
+  color: var(--text);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.auth-hint ul {
+  list-style: none;
+}
+
+.auth-hint li {
+  margin: 4px 0;
+}
+
+.auth-hint code {
+  background: var(--white);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+/* =========================================================
+   13. KOMPONEN TOMBOL, SIDEBAR & LAYOUT DASHBOARD (ADMIN/NASABAH)
+   ========================================================= */
+.btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: 11px;
+  padding: 10px 16px;
+  font-size: 14px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--green-bright), var(--green-dark));
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(36, 122, 80, 0.22);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 18px rgba(36, 122, 80, 0.32);
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.btn-ghost:hover {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #f06550, #c83925);
+  color: var(--white);
+}
+
+/* Tata letak 2 kolom (Sidebar kiri + Konten utama kanan) */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, var(--green-dark) 0%, #0f3926 100%);
+  color: #d4ebe0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-shadow: 4px 0 24px rgba(15, 57, 38, 0.12);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 19px;
+  color: var(--white);
+  padding: 4px 8px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 16px;
+}
+
+.brand-logo-sm {
+  font-size: 23px;
+  display: inline-block;
+  transition: transform 0.6s ease;
+}
+
+.sidebar-brand:hover .brand-logo-sm {
+  transform: rotate(180deg);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.nav-item {
+  color: #d4ebe0;
+  text-decoration: none;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: var(--white);
+  transform: translateX(4px);
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, var(--green-bright), var(--green));
+  color: var(--white);
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Link kembali ke beranda edukasi diletakkan di bagian bawah menu */
+.nav-home-link {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 12px;
+}
+
+.sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 14px;
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+}
+
+.sidebar-footer .btn-ghost {
+  color: #d4ebe0;
+}
+
+.sidebar-footer .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+}
+
+.main-content {
+  flex: 1;
+  padding: 26px 34px;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  animation: heroSlideUp 0.45s ease both;
+}
+
+.topbar h2 {
+  font-size: 23px;
+  color: var(--green-dark);
+  font-weight: 800;
+}
+
+.role-badge {
+  background: var(--green-light);
+  color: var(--green-dark);
+  padding: 6px 15px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(36, 122, 80, 0.2);
+}
+
+/* Grid kartu statistik ringkasan dashboard */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease, border-color 0.35s ease;
+  animation: heroSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stat-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.stat-card:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.stat-card:nth-child(3) {
+  animation-delay: 0.19s;
+}
+
+.stat-card:nth-child(4) {
+  animation-delay: 0.26s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(67, 181, 104, 0.45);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-icon {
+  font-size: 24px;
+  background: linear-gradient(135deg, var(--green-light), #d0f0de);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* Kontainer kartu umum pada dashboard */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  animation: heroSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.card h3 {
+  font-size: 15.5px;
+  margin-bottom: 14px;
+  color: var(--green-dark);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.card-header h3 {
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+
+/* =========================================================
+   14. PROGRESS BAR STATISTIK SAMPAH PER KATEGORI
+   ========================================================= */
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.progress-head span {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.progress-track {
+  background: var(--green-light);
+  border-radius: 999px;
+  height: 11px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--green-bright), var(--green-dark));
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Efek kilau berjalan di atas progress bar */
+.progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.38),
+    transparent
+  );
+  animation: progressShimmer 2.2s infinite;
+}
+
+/* =========================================================
+   15. TABEL DATA & BADGE STATUS TRANSAKSI
+   ========================================================= */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 11px 12px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 11.5px;
+  border-bottom: 1.5px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.data-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.data-table tbody tr {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: var(--bg);
+}
+
+.data-table tbody tr:hover {
+  background: var(--green-light);
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Label status transaksi (Selesai, Pending, Ditolak) */
+.badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-done {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.badge-pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.badge-rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* =========================================================
+   16. POP-UP MODAL FORM ADMIN & PANEL TAB
+   ========================================================= */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-overlay.show {
+  display: flex;
+  animation: fadeInOverlay 0.25s ease both;
+}
+
+.modal {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 26px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  animation: modalZoomIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal h3 {
+  margin-bottom: 14px;
+  color: var(--green-dark);
+  font-size: 17px;
+}
+
+.modal label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin: 12px 0 5px;
+}
+
+.modal input,
+.modal select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modal input:focus,
+.modal select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(67, 181, 104, 0.14);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+/* Panel konten tab di halaman Admin */
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: panelFadeSlide 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =========================================================
+   17. DEFINISI KEYFRAME ANIMASI
+   ========================================================= */
+@keyframes heroSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes svgFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes badgePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes leafSway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(18px, -16px) scale(1.06);
+  }
+}
+
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes cekPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes iconBounceIn {
+  0% {
+    transform: scale(0.5) rotate(-15deg);
+  }
+  70% {
+    transform: scale(1.1) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes modalZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panelFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes shakeHorizontal {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+/* =========================================================
+   18. RESPONSIVE DESIGN (TABLET & SMARTPHONE)
+   ========================================================= */
+@media (max-width: 820px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-copy p {
+    margin: 0 auto 24px;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .jenis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .r3-card {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .cek-result {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Sidebar dashboard mengecil menjadi ikon saja di layar kecil */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 68px;
+    padding: 14px 8px;
+  }
+
+  .sidebar-brand span:not(.brand-logo-sm),
+  .sidebar-footer span {
+    display: none;
+  }
+
+  .nav-item {
+    font-size: 0;
+    text-align: center;
+  }
+
+  .nav-item::first-letter {
+    font-size: 18px;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+}
+
+/* =========================================================
+   19. SUB-HALAMAN UMUM (PROTOTYPE, EDUKASI & PETA)
+   ========================================================= */
+.subpage-main {
+  min-height: calc(100vh - 180px);
+}
+
+.subpage-hero {
+  background: linear-gradient(135deg, #e5f6ec 0%, #f4faf6 60%, #ebf5fc 100%);
+  padding: 56px 0 42px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.subpage-hero-inner {
+  max-width: 740px;
+}
+
+.subpage-hero h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  color: var(--green-dark);
+  margin: 12px 0;
+  line-height: 1.25;
+}
+
+.subpage-hero p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.subpage-cta-section {
+  padding-top: 10px;
+}
+
+.subpage-cta-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.subpage-cta-box h3 {
+  font-size: 18px;
+  color: var(--green-dark);
+  margin-bottom: 4px;
+}
+
+.subpage-cta-box p {
+  color: var(--muted);
+}
+
+/* =========================================================
+   20. FILTER, GRID VIDEO & 4 LANGKAH HALAMAN EDUKASI
+   ========================================================= */
+.edu-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.edu-filter-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edu-filter-btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.edu-filter-btn.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(36, 122, 80, 0.22);
+}
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.edu-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.edu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.edu-video-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  background: #10241a;
+}
+
+.edu-video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.edu-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Badge label kategori (digunakan di Edukasi & Peta) */
+.edu-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.badge-green {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.badge-blue {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.badge-red {
+  background: var(--red-light);
+  color: var(--red);
+}
+
+.edu-card-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.edu-card-body p {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.edu-yt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.edu-yt-btn:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+/* Grid 4 langkah cepat memilah sampah */
+.edu-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.edu-step-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.edu-step-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+
+.edu-step-card h3 {
+  font-size: 15px;
+  color: var(--green-dark);
+  margin-bottom: 6px;
+}
+
+.edu-step-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* =========================================================
+   21. TATA LETAK HALAMAN PETA LOKASI (peta.html)
+   ========================================================= */
+.peta-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.peta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.peta-item {
+  text-align: left;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow);
+}
+
+.peta-item:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+.peta-item.active {
+  border-color: var(--green);
+  background: #f2fbf5;
+}
+
+.peta-item h3 {
+  font-size: 14.5px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.peta-item p {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.peta-map-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.peta-iframe {
+  width: 100%;
+  height: 460px;
+  border: 0;
+  display: block;
+}
+
+.peta-map-bar {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+}
+
+.peta-map-bar span {
+  font-weight: 700;
+  color: var(--green-dark);
+  font-size: 14px;
+}
+
+@media (max-width: 820px) {
+  .peta-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .peta-iframe {
+    height: 360px;
+  }
+}
+
+/* =========================================================
+   22. THUMBNAIL VIDEO EDUKASI & POP-UP MODAL YOUTUBE
+   ========================================================= */
+.edu-card-btn {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Rasio 16:9 untuk thumbnail video YouTube */
+.edu-thumb-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  background: linear-gradient(135deg, #154c33 0%, #247a50 100%);
+  overflow: hidden;
+}
+
+.edu-thumb-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.edu-card-btn:hover .edu-thumb-wrap img {
+  transform: scale(1.06);
+}
+
+/* Overlay gelap dan tombol play di tengah thumbnail */
+.edu-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 35, 24, 0.32);
+  display: grid;
+  place-items: center;
+  transition: background 0.25s ease;
+}
+
+.edu-card-btn:hover .edu-play-overlay {
+  background: rgba(15, 35, 24, 0.18);
+}
+
+.edu-play-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--green-dark);
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.edu-card-btn:hover .edu-play-circle {
+  transform: scale(1.12);
+  background: var(--green);
+  color: var(--white);
+}
+
+.edu-yt-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Pop-up Modal Pemutar Video YouTube */
+.video-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(12, 26, 19, 0.75);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.video-modal-overlay[hidden] {
+  display: none;
+}
+
+.video-modal-overlay.open {
+  opacity: 1;
+}
+
+.video-modal-box {
+  width: 100%;
+  max-width: 820px;
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  transform: scale(0.95) translateY(10px);
+  transition: transform 0.25s ease;
+}
+
+.video-modal-overlay.open .video-modal-box {
+  transform: scale(1) translateY(0);
+}
+
+.video-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.video-modal-header h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--green-dark);
+  margin-top: 4px;
+}
+
+.video-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.video-modal-close:hover {
+  background: var(--red-light);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.video-modal-player {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  background: #000000;
+}
+
+.video-modal-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-modal-footer {
+  padding: 16px 22px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--bg);
+}
+
+.video-modal-footer p {
+  font-size: 13.5px;
+  color: var(--muted);
+  flex: 1;
+  min-width: 220px;
+}
